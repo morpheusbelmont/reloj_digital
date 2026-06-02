@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>How To Do - Reloj Digital Retro HTML5</title>
+
+
+<style>
+
+/* ================================
+   RELOJ DIGITAL RETRO HTML5
+   Creado por:
+   Lic. Carlos Eduardo Sepúlveda Toro
+   Diseñador Gráfico y Desarrollador Multimedia
+   Especialista en Edumática
+================================ */
+
+
+/* -------- ESCENA GENERAL -------- */
+
+body{
+
+    margin:0;
+    height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:
+    radial-gradient(circle,#102020,#000000);
+
+    font-family:'Courier New', monospace;
+
+    overflow:hidden;
+
+}
+
+
+
+/* -------- CONTENEDOR -------- */
+
+
+.contenedor{
+
+    width:650px;
+
+    text-align:center;
+
+    padding:40px;
+
+    border:5px solid #00ff99;
+
+    background:black;
+
+
+    box-shadow:
+    0 0 20px #00ff99,
+    inset 0 0 30px #00ff99;
+
+
+    animation:encender 2s;
+
+}
+
+
+
+/* -------- TITULO -------- */
+
+
+h1{
+
+    color:#00ff99;
+
+    font-size:35px;
+
+    letter-spacing:8px;
+
+    text-shadow:
+    0 0 10px #00ff99,
+    0 0 30px #00ff99;
+
+}
+
+
+
+/* -------- RELOJ -------- */
+
+
+#reloj{
+
+
+    margin-top:30px;
+
+
+    font-size:90px;
+
+
+    color:#00ff99;
+
+
+    text-shadow:
+
+    0 0 10px #00ff99,
+
+    0 0 40px #00ff99;
+
+
+}
+
+
+
+/* -------- FECHA -------- */
+
+
+#fecha{
+
+    margin-top:20px;
+
+    color:white;
+
+    font-size:22px;
+
+}
+
+
+
+/* -------- CREDITOS -------- */
+
+
+.creditos{
+
+
+    margin-top:35px;
+
+
+    color:#ffffff;
+
+
+    font-size:15px;
+
+
+    line-height:25px;
+
+}
+
+
+
+/* -------- EFECTO CRT -------- */
+
+
+.pantalla{
+
+    position:fixed;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    height:100%;
+
+
+    pointer-events:none;
+
+
+    background:
+
+    repeating-linear-gradient(
+
+    transparent 0px,
+
+    transparent 5px,
+
+    rgba(0,255,100,0.08) 6px
+
+    );
+
+}
+
+
+
+/* -------- ANIMACION -------- */
+
+
+@keyframes encender{
+
+
+0%{
+
+opacity:0;
+
+transform:scale(.5);
+
+filter:brightness(5);
+
+
+}
+
+
+100%{
+
+opacity:1;
+
+transform:scale(1);
+
+
+}
+
+
+}
+
+
+
+</style>
+
+
+</head>
+
+
+<body>
+
+
+
+<!-- EFECTO MONITOR ANTIGUO -->
+
+<div class="pantalla"></div>
+
+
+
+<section class="contenedor">
+
+
+<h1>RETRO CLOCK</h1>
+
+
+<div id="reloj">
+
+00:00:00
+
+</div>
+
+
+<div id="fecha">
+
+Fecha
+
+</div>
+
+
+
+<div class="creditos">
+
+
+HOW TO DO HTML5 PROJECT<br><br>
+
+
+Creado por:<br>
+
+<strong>
+Lic. Carlos Eduardo Sepúlveda Toro
+</strong>
+
+<br>
+
+Diseñador Gráfico y Desarrollador Multimedia
+
+<br>
+
+Especialista en Edumática
+
+
+</div>
+
+
+
+</section>
+
+
+
+
+<script>
+
+
+/* ===============================
+   MOTOR DEL RELOJ DIGITAL
+================================ */
+
+
+
+function actualizarReloj(){
+
+
+let ahora = new Date();
+
+
+
+let horas = 
+String(ahora.getHours()).padStart(2,"0");
+
+
+let minutos =
+String(ahora.getMinutes()).padStart(2,"0");
+
+
+let segundos =
+String(ahora.getSeconds()).padStart(2,"0");
+
+
+
+document.getElementById("reloj").innerHTML =
+
+horas + ":" + minutos + ":" + segundos;
+
+
+
+
+let opciones = {
+
+weekday:"long",
+
+year:"numeric",
+
+month:"long",
+
+day:"numeric"
+
+};
+
+
+
+document.getElementById("fecha").innerHTML =
+
+ahora.toLocaleDateString("es-ES", opciones);
+
+
+
+}
+
+
+
+// ACTUALIZAR CADA SEGUNDO
+
+
+setInterval(actualizarReloj,1000);
+
+
+
+actualizarReloj();
+
+
+
+</script>
+
+
+
+</body>
+
+
+</html>
